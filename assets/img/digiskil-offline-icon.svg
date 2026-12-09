@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="DigiSkil">
+  <rect width="128" height="128" rx="28" fill="#1264a3"/>
+  <path d="M25 36 64 20l39 16-39 17z" fill="#58c6ff"/>
+  <path d="M38 48v27c14 12 38 12 52 0V48L64 60z" fill="#fff"/>
+  <path d="M103 38v29" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="103" cy="75" r="7" fill="#ffd166"/>
+  <path d="M48 91h32" stroke="#a9ddff" stroke-width="7" stroke-linecap="round"/>
+</svg>

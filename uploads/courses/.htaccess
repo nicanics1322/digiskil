@@ -1,0 +1,4 @@
+# Uploaded images are served as static files only - never executed.
+<FilesMatch "\.(php|phtml|php3|php4|php5|phar)$">
+    Require all denied
+</FilesMatch>

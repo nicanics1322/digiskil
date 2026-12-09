@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1264a3">
+  <meta name="description" content="Continue downloaded DigiSkil lessons and assessments without an internet connection.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="DigiSkil">
+  <title>Offline Course — DigiSkil</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/img/digiskil-offline-icon-192.png">
+  <link rel="icon" href="assets/img/digiskil-offline-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/offline-course.css">
+  <link rel="stylesheet" href="assets/css/pwa.css">
+</head>
+<body class="offline-app-body">
+  <header class="offline-app-header">
+    <a class="offline-brand" href="offline.html" aria-label="DigiSkil offline courses">
+      <img src="assets/img/digiskil-offline-icon.svg" alt="" width="38" height="38">
+      <span>DigiSkil <small>Offline learning</small></span>
+    </a>
+    <div class="offline-connectivity"><span class="connection-dot"></span><span id="connectionLabel">Checking connection…</span></div>
+  </header>
+  <main id="offlineCourseApp" class="offline-app-main" aria-live="polite">
+    <div class="offline-loading"><h1>Opening your saved course…</h1><p>Please keep this page open while your course loads.</p></div>
+  </main>
+  <button type="button" id="digiskilInstallButton" hidden>Install DigiSkil</button>
+  <div id="digiskilInstallHelp" hidden role="status"><strong>Install on your phone</strong>Android: tap the browser menu, then “Install app” or “Add to Home screen”. iPhone: tap Share, then “Add to Home Screen”.</div>
+  <script src="assets/js/offline-store.js"></script>
+  <script src="assets/js/offline-player.js"></script>
+  <script src="assets/js/pwa.js"></script>
+</body>
+</html>

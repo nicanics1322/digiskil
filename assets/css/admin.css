@@ -1,0 +1,1583 @@
+/* ==========================================================
+   Admin panel styles
+   Palette matches the login page (auth/login.php, style.css):
+     Navy/slate  : #0f172a, #1e293b, #334155
+     Sky blue    : #0284c7 (accent), #0369a1 (hover/deep), #38bdf8 (highlight)
+     Neutrals    : #f8fafc / #f1f5f9 (surfaces), #e2e8f0 / #cbd5e1 (borders)
+     Muted text  : #64748b, #94a3b8
+
+   Typeface: Inter, scoped to the admin panel only (via .admin-layout).
+   The site-wide base font in style.css ('Segoe UI') stays as-is for the
+   login page and learner/facilitator views — this override applies just
+   to admin pages, which all render inside a top-level .admin-layout div.
+   ========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+.admin-layout,
+.admin-layout * {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f1f5f9;
+    font-size: 15px;
+    color: #1e293b;
+}
+
+/* ---------- Sidebar ---------- */
+
+.admin-sidebar {
+    width: 260px;
+    background-color: #0f172a;
+    color: #fff;
+    padding: 0 0 20px 0;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+/* Thin, dark scrollbar so the sidebar only shows one on the rare
+   screen too short for all nav items, instead of the bulky default. */
+.admin-sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.admin-sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.admin-sidebar::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 3px;
+}
+
+.admin-sidebar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 22px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 8px;
+}
+
+.sidebar-brand i {
+    font-size: 22px;
+    color: #38bdf8;
+}
+
+.sidebar-brand h2 {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin: 0;
+    color: #ffffff;
+}
+
+.nav-section-label {
+    display: block;
+    padding: 16px 20px 6px 20px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #94a3b8;
+    font-weight: 700;
+}
+
+.admin-sidebar nav {
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-sidebar nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 11px 20px;
+    font-size: 15px;
+    font-weight: 500;
+    border-left: 3px solid transparent;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.admin-sidebar nav a i {
+    width: 18px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.admin-sidebar nav a:hover {
+    background-color: rgba(2, 132, 199, 0.15);
+    color: #ffffff;
+}
+
+.admin-sidebar nav a.active {
+    background-color: #0284c7;
+    color: #ffffff;
+    border-left-color: #38bdf8;
+    font-weight: 600;
+}
+
+.admin-sidebar nav a.logout-link {
+    margin-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 16px;
+    color: #f87171;
+}
+
+.admin-sidebar nav a.logout-link:hover {
+    background-color: rgba(248, 113, 113, 0.12);
+    color: #f87171;
+}
+
+/* ---------- Main content ---------- */
+
+.admin-content {
+    flex-grow: 1;
+    padding: 36px 44px;
+}
+
+.dashboard-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 6px;
+}
+
+.dashboard-header p,
+.welcome-text {
+    color: #64748b;
+    font-size: 15px;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.breadcrumb {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 6px;
+}
+
+.breadcrumb a {
+    color: #0284c7;
+    text-decoration: none;
+}
+
+/* ---------- Stat cards ---------- */
+
+.stat-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 36px;
+}
+
+.stat-card {
+    flex: 1 1 170px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    border: 1px solid #e2e8f0;
+}
+
+.stat-icon {
+    display: block;
+    font-size: 17px;
+    color: #94a3b8;
+    margin-bottom: 10px;
+}
+
+.stat-number {
+    display: block;
+    font-size: 36px;
+    font-weight: 700;
+    color: #0284c7;
+    line-height: 1.2;
+}
+
+.stat-label {
+    display: block;
+    margin-top: 6px;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: #64748b;
+}
+
+/* ---------- Panel header links (e.g. "View all") ---------- */
+
+.panel-link {
+    font-size: 14px;
+    font-weight: 500;
+    color: #0284c7;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.panel-link:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Dashboard panels / tables ---------- */
+
+.dashboard-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.dashboard-panel {
+    background: #fff;
+    border-radius: 10px;
+    padding: 22px;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    border: 1px solid #e2e8f0;
+}
+
+.dashboard-panel h2 {
+    margin-top: 0;
+    margin-bottom: 14px;
+    font-size: 19px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+/* ---------- Quick action cards (facilitator dashboard) ---------- */
+
+.quick-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.quick-action-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 18px;
+    text-decoration: none;
+    transition: box-shadow 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+}
+
+.quick-action-card:hover {
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+    border-color: #bae6fd;
+    transform: translateY(-1px);
+}
+
+.quick-action-icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: #e0f2fe;
+    color: #0284c7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.quick-action-text h3 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.quick-action-text p {
+    margin: 0;
+    font-size: 13.5px;
+    color: #64748b;
+    line-height: 1.4;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14.5px;
+}
+
+.admin-table th,
+.admin-table td {
+    text-align: left;
+    padding: 11px 10px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.admin-table th {
+    color: #64748b;
+    font-weight: 700;
+    font-size: 13.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.admin-table td {
+    color: #1e293b;
+}
+
+.empty-note {
+    color: #94a3b8;
+    font-size: 14.5px;
+}
+
+/* ---------- Module/competency picker accordion (e.g. Practice Questions) ---------- */
+
+.practice-picker-accordion {
+    max-height: none;
+    overflow-y: visible;
+    padding-right: 0;
+}
+
+.competency-group {
+    margin-bottom: 16px;
+}
+
+.competency-group:last-child {
+    margin-bottom: 0;
+}
+
+.competency-group-heading {
+    margin: 0 0 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+/* ---------- Forms ---------- */
+
+.stacked-form label {
+    display: block;
+    margin-top: 14px;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 14.5px;
+    color: #334155;
+}
+
+.stacked-form input[type="text"],
+.stacked-form textarea,
+.stacked-form select {
+    width: 100%;
+    max-width: 500px;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    color: #1e293b;
+    background-color: #fff;
+}
+
+.field-hint {
+    font-size: 13px;
+    color: #94a3b8;
+    margin-top: 6px;
+    max-width: 500px;
+}
+
+.stacked-form input[type="text"]:focus,
+.stacked-form textarea:focus,
+.stacked-form select:focus {
+    outline: none;
+    border-color: #0284c7;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+
+.stacked-form button {
+    margin-top: 18px;
+    padding: 11px 22px;
+    background-color: #0f172a;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.stacked-form button:hover {
+    background-color: #0284c7;
+}
+
+.cancel-link {
+    display: inline-block;
+    margin-left: 14px;
+    padding: 0;
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 14.5px;
+    color: #64748b;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.cancel-link:hover {
+    color: #0284c7;
+}
+
+.btn-secondary {
+    margin-top: 18px;
+    margin-right: 10px;
+    padding: 11px 22px;
+    background-color: #fff;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.btn-secondary:hover {
+    border-color: #0284c7;
+    color: #0284c7;
+}
+
+.course-builder-step p {
+    line-height: 1.5;
+    margin-bottom: 14px;
+}
+
+.course-builder-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.course-builder-actions .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    text-decoration: none;
+}
+
+.course-builder-actions .field-hint {
+    max-width: none;
+    margin: 0;
+}
+
+.question-block {
+    margin-bottom: 14px;
+    padding: 16px 18px;
+    border: 1px solid #dbe3eb;
+    border-left: 4px solid #0284c7;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.question-block:last-child {
+    margin-bottom: 0;
+}
+
+.question-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.question-title {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+    color: #1e293b;
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.question-title strong {
+    flex: 0 0 auto;
+    color: #0369a1;
+    white-space: nowrap;
+}
+
+.question-delete {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 9px;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    background: #fff7f7;
+    color: #b91c1c;
+    font-size: 13px;
+    line-height: 1.2;
+    text-decoration: none;
+}
+
+.question-delete:hover {
+    border-color: #f87171;
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+.option-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.option-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+    padding: 8px 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 14px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.option-list li::before {
+    content: "";
+    flex: 0 0 8px;
+    width: 8px;
+    height: 8px;
+    margin-top: 5px;
+    border-radius: 50%;
+    background: #94a3b8;
+}
+
+.option-list li.correct-option {
+    border-color: #86efac;
+    background: #f0fdf4;
+    color: #166534;
+}
+
+.option-list li.correct-option::before {
+    background: #16a34a;
+}
+
+.correct-tag {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: #dcfce7;
+    color: #166534;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.btn-danger {
+    display: inline-block;
+    margin-top: 18px;
+    margin-right: 10px;
+    padding: 11px 22px;
+    background-color: #fff;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    font-family: inherit;
+}
+
+.btn-danger:hover {
+    background-color: #fee2e2;
+    border-color: #dc2626;
+}
+
+/* ---------- Learner profile header (view mode) ---------- */
+
+.profile-header-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.profile-header-row h2 {
+    margin: 0;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(200px, 1fr));
+    gap: 16px 32px;
+    padding-bottom: 20px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.detail-grid .detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.detail-grid .detail-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #94a3b8;
+}
+
+.detail-grid .detail-value {
+    font-size: 15px;
+    color: #1e293b;
+}
+
+.profile-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0;
+    margin-top: 4px;
+}
+
+.profile-actions form {
+    display: contents;
+}
+
+.step-row {
+    padding: 14px 16px;
+    margin-top: 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background-color: #f8fafc;
+}
+
+.step-row:first-child {
+    margin-top: 0;
+}
+
+.step-row-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.step-row-num {
+    font-weight: 700;
+    font-size: 14px;
+    color: #0f172a;
+}
+
+.step-row-remove {
+    font-size: 13.5px;
+    color: #dc2626;
+    text-decoration: none;
+}
+
+.step-row-remove:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Badges ---------- */
+
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.badge-published {
+    background-color: #e6f4ea;
+    color: #1b5e20;
+}
+
+.badge-draft {
+    background-color: #fff3e0;
+    color: #e65100;
+}
+
+.badge-archived {
+    background-color: #e2e8f0;
+    color: #475569;
+}
+
+.badge-suspended {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+/* ---------- Action links ---------- */
+
+.action-links a {
+    margin-right: 12px;
+    font-size: 14.5px;
+    color: #0284c7;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.action-links a:hover {
+    text-decoration: underline;
+}
+
+.action-links a.delete-link {
+    color: #dc2626;
+}
+
+/* ---------- Progress bars (Progress Monitoring) ---------- */
+
+.progress-bar-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.progress-bar-track {
+    background: #e2e8f0;
+    border-radius: 6px;
+    width: 100px;
+    height: 10px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    background: #0284c7;
+    height: 100%;
+}
+
+.progress-bar-percent {
+    font-size: 13.5px;
+    color: #64748b;
+    white-space: nowrap;
+}
+
+.course-breakdown-block {
+    margin-bottom: 26px;
+}
+
+.course-breakdown-block:last-child {
+    margin-bottom: 0;
+}
+
+.course-breakdown-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 10px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.learner-name-cell strong {
+    display: block;
+}
+
+.learner-name-cell span {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* ---------- Icon action buttons (course/competency rows) ---------- */
+
+.icon-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.icon-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 7px;
+    color: #64748b;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.icon-btn:hover {
+    background-color: #f1f5f9;
+    color: #0284c7;
+}
+
+.icon-btn.danger:hover {
+    background-color: #fef2f2;
+    color: #dc2626;
+}
+
+/* A row's "currently open" toggle button (e.g. an expanded Materials
+   panel) — same idea as :hover but persistent while the panel is open. */
+.icon-btn.active {
+    background-color: #e0f2fe;
+    color: #0284c7;
+}
+
+/* Small numeric count on an icon button (e.g. Materials (3)), so the
+   count stays visible without falling back to a text link. */
+.icon-btn-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 3px;
+    border-radius: 8px;
+    background-color: #0284c7;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.icon-actions .divider {
+    width: 1px;
+    height: 20px;
+    background-color: #e2e8f0;
+    margin: 0 6px;
+}
+
+/* Clear, visible labels for lesson and material actions in the facilitator view. */
+.lesson-back-button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    margin-bottom: 12px;
+    padding: 7px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: #fff;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.lesson-back-button:hover {
+    border-color: #7dd3fc;
+    background-color: #f0f9ff;
+    color: #0369a1;
+}
+
+.lesson-back-button:focus-visible {
+    outline: 3px solid rgba(2, 132, 199, 0.25);
+    outline-offset: 2px;
+}
+
+.lesson-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.action-links .lesson-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    margin: 0;
+    padding: 5px 10px;
+    border: 1px solid #d6e0ea;
+    border-radius: 7px;
+    background: #fff;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.action-links .lesson-action:hover,
+.action-links .lesson-action.active {
+    border-color: #7dd3fc;
+    background-color: #f0f9ff;
+    color: #0369a1;
+    text-decoration: none;
+}
+
+.action-links .lesson-action:focus-visible {
+    outline: 3px solid rgba(2, 132, 199, 0.25);
+    outline-offset: 2px;
+}
+
+.action-links .lesson-action.danger {
+    border-color: #fecaca;
+    color: #b91c1c;
+}
+
+.action-links .lesson-action.danger:hover {
+    border-color: #fca5a5;
+    background-color: #fef2f2;
+    color: #991b1b;
+}
+
+/* ---------- Workflow strip ---------- */
+
+.workflow-strip {
+    display: flex;
+    align-items: stretch;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 24px;
+    gap: 0;
+}
+
+.workflow-step {
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 0 18px;
+}
+
+.workflow-step:first-child {
+    padding-left: 0;
+}
+
+.workflow-step + .workflow-step {
+    border-left: 1px dashed #cbd5e1;
+}
+
+.workflow-step .step-num {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #0284c7;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.workflow-step .step-text strong {
+    display: block;
+    font-size: 14.5px;
+    color: #0f172a;
+    margin-bottom: 2px;
+}
+
+.workflow-step .step-text span {
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.4;
+}
+
+/* ---------- Table row emphasis ---------- */
+
+.course-title-cell strong {
+    display: block;
+    color: #0f172a;
+}
+
+.course-title-cell .cell-subtitle {
+    display: block;
+    font-size: 12.5px;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+.badge-warning {
+    background-color: #fff3e0;
+    color: #b45309;
+}
+
+.row-note {
+    display: block;
+    font-size: 12.5px;
+    color: #b45309;
+    margin-top: 3px;
+}
+
+.row-note i {
+    margin-right: 4px;
+}
+
+@media (max-width: 900px) {
+    .workflow-strip {
+        flex-direction: column;
+        gap: 14px;
+    }
+    .workflow-step + .workflow-step {
+        border-left: none;
+        border-top: 1px dashed #cbd5e1;
+        padding-top: 14px;
+    }
+}
+
+/* ---------- Inline panel search inputs (e.g. Course Breakdown search) ----------
+   Plain <input> tags outside .stacked-form (a header search box sitting
+   next to a panel title, say) previously had no class, so they rendered
+   with the browser's unstyled default box, spilled past the panel's
+   padding, and could clip against its rounded corner. This gives any
+   input with class="panel-search-input" the same look as the rest of
+   the site's text inputs, sized for a compact inline spot. */
+
+.panel-search-input {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 240px;
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14.5px;
+    color: #1e293b;
+    background-color: #fff;
+}
+
+.panel-search-input::placeholder {
+    color: #94a3b8;
+}
+
+.panel-search-input:focus {
+    outline: none;
+    border-color: #0284c7;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+
+/* ---------- Results by Assessment table (admin + facilitator) ----------
+   Keep fixed-width columns inside a scrollable viewport so long labels
+   and result actions never collide on narrow screens. */
+
+.assessment-results-table-scroll {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.assessment-results-table {
+    width: 100%;
+    min-width: 980px;
+    table-layout: fixed;
+}
+
+.assessment-results-table th,
+.assessment-results-table td {
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+.assessment-results-table td {
+    line-height: 1.45;
+}
+
+.assessment-results-table th.col-numeric,
+.assessment-results-table td.col-numeric {
+    text-align: center;
+}
+
+.assessment-results-table td.col-numeric {
+    white-space: nowrap;
+}
+
+.assessment-results-table .pass-rate-cell {
+    white-space: normal;
+    vertical-align: middle;
+}
+
+.assessment-results-table .progress-bar-wrap {
+    display: flex;
+    width: 100%;
+    gap: 6px;
+}
+
+.assessment-results-table .progress-bar-track {
+    width: auto;
+    min-width: 24px;
+    flex: 1 1 auto;
+}
+
+.assessment-results-table td.action-links {
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 800px) {
+    .dashboard-columns {
+        grid-template-columns: 1fr;
+    }
+    .admin-layout {
+        flex-direction: column;
+    }
+    .admin-sidebar {
+        width: 100%;
+    }
+    .admin-content {
+        padding: 24px;
+    }
+    .panel-search-input {
+        max-width: 100%;
+    }
+}
+
+/* ---------- Learning Materials: course cards + "View Course" modal ---------- */
+
+.course-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(2px);
+    z-index: 1000;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 20px;
+    overflow-y: auto;
+}
+
+.course-modal-overlay.active {
+    display: flex;
+}
+
+.course-modal {
+    background: #fff;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 780px;
+    padding: 28px 30px 24px;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+}
+
+.course-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 26px;
+    line-height: 1;
+    color: #64748b;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.course-modal-close:hover {
+    color: #dc2626;
+}
+
+.course-modal-title {
+    font-size: 21px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 18px;
+    padding-right: 28px;
+}
+
+.competency-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+    max-height: 55vh;
+    overflow-y: auto;
+    padding-right: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+.competency-accordion::-webkit-scrollbar {
+    width: 6px;
+}
+
+.competency-accordion::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 4px;
+}
+
+.competency-accordion::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.accordion-item {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.accordion-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #f8fafc;
+    border: none;
+    padding: 13px 16px;
+    font-size: 14.5px;
+    color: #1e293b;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+}
+
+.accordion-header:hover {
+    background: #f1f5f9;
+}
+
+.accordion-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.accordion-meta i {
+    transition: transform 0.15s ease;
+}
+
+.accordion-item.open .accordion-meta i {
+    transform: rotate(180deg);
+}
+
+.accordion-body {
+    display: none;
+    padding: 14px 16px 16px;
+    border-top: 1px solid #e2e8f0;
+    background: #fff;
+}
+
+.accordion-item.open .accordion-body {
+    display: block;
+}
+
+.lesson-list {
+    list-style: none;
+    margin: 0 0 12px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.lesson-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.lesson-name {
+    color: #1e293b;
+    font-weight: 500;
+    flex: 1;
+}
+
+.lesson-material-count {
+    color: #64748b;
+    font-size: 13px;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.btn-manage-materials {
+    color: #0284c7;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.btn-manage-materials:hover {
+    text-decoration: underline;
+}
+
+.btn-add-lesson {
+    display: inline-block;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #0284c7;
+    text-decoration: none;
+}
+
+.btn-add-lesson:hover {
+    text-decoration: underline;
+}
+
+.course-modal-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.course-modal-actions .btn-secondary {
+    margin-top: 0;
+    margin-right: 0;
+}
+
+/* ---------- Collapsible panel (add-lesson / add-material forms) ----------
+   A .dashboard-panel that is a <details> element: the form starts collapsed
+   behind its heading so the panel/table people actually came to look at
+   (e.g. the lessons list, or a lesson's materials) is the first thing they
+   see, instead of scrolling past a form every time. */
+
+details.panel-toggle {
+    padding: 0;
+    overflow: hidden;
+}
+
+details.panel-toggle > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 22px;
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+details.panel-toggle > summary::-webkit-details-marker {
+    display: none;
+}
+
+details.panel-toggle > summary::after {
+    content: "▾";
+    font-size: 15px;
+    font-weight: 700;
+    color: #64748b;
+    margin-left: 12px;
+    transform: rotate(-90deg);
+    transition: transform 0.15s ease;
+}
+
+details.panel-toggle[open] > summary::after {
+    transform: rotate(0deg);
+}
+
+details.panel-toggle > summary:hover {
+    color: #0284c7;
+}
+
+details.panel-toggle > *:not(summary) {
+    padding: 0 22px 22px;
+}
+
+details.panel-toggle > summary + * {
+    margin-top: 0;
+}
+
+/* ---------- Inline "Materials" expand panel (manage_lessons.php) ---------- */
+
+.materials-panel-row td {
+    background-color: #f8fafc;
+    padding: 18px 16px 18px 32px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.materials-panel {
+    border-left: 3px solid #0284c7;
+    padding-left: 18px;
+}
+
+.materials-panel .dashboard-panel {
+    box-shadow: none;
+}
+
+@media (max-width: 700px) {
+    .course-modal {
+        padding: 22px 18px 20px;
+        max-width: 100%;
+        max-height: calc(100vh - 40px);
+        overflow-y: auto;
+    }
+    .competency-accordion {
+        max-height: none;
+    }
+    .lesson-list-item {
+        flex-wrap: wrap;
+    }
+    .course-modal-actions {
+        flex-wrap: wrap;
+    }
+}
+
+/* ---------- Filtered Reports dashboard ---------- */
+.report-filter-panel { margin-bottom: 24px; }
+.report-panel-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; margin-bottom:18px; }
+.report-panel-heading h2 { margin-bottom:4px; }
+.report-panel-heading p { margin:0; color:#64748b; font-size:14px; }
+.report-filters-form { display:grid; grid-template-columns:repeat(6, minmax(130px, 1fr)); gap:14px; align-items:end; }
+.report-filters-form label { display:flex; flex-direction:column; gap:6px; color:#334155; font-size:13px; font-weight:700; }
+.report-filters-form input, .report-filters-form select { box-sizing:border-box; width:100%; min-height:40px; padding:9px 10px; border:1px solid #cbd5e1; border-radius:8px; background:#fff; color:#1e293b; font:inherit; font-weight:400; }
+.report-filters-form input:focus, .report-filters-form select:focus { outline:none; border-color:#0284c7; box-shadow:0 0 0 3px rgba(2,132,199,.15); }
+.report-filter-actions { display:flex; align-items:center; gap:10px; min-height:40px; }
+.report-apply-button, .report-export-button { display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:9px 15px; border:1px solid #0284c7; border-radius:8px; background:#0284c7; color:#fff; font:inherit; font-weight:700; text-decoration:none; cursor:pointer; white-space:nowrap; }
+.report-apply-button:hover, .report-export-button:hover { background:#0369a1; border-color:#0369a1; }
+.report-reset-button { color:#64748b; font-size:14px; font-weight:600; text-decoration:none; white-space:nowrap; }
+.report-reset-button:hover { color:#0284c7; text-decoration:underline; }
+.report-status { display:flex; flex-wrap:wrap; gap:6px 20px; margin-top:18px; padding-top:14px; border-top:1px solid #e2e8f0; color:#475569; font-size:13.5px; }
+.report-status span { color:#64748b; }
+.report-error { margin-bottom:14px; padding:10px 12px; border:1px solid #fecaca; border-radius:8px; background:#fef2f2; color:#b91c1c; font-size:14px; }
+.report-section { margin-bottom:24px; }
+.report-table-scroll { width:100%; overflow-x:auto; }
+.report-two-column { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+.report-export-button { flex-shrink:0; }
+.report-heading-actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+.report-print-button { display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:9px 15px; border:1px solid #cbd5e1; border-radius:8px; background:#fff; color:#334155; font-size:14px; font-weight:700; text-decoration:none; white-space:nowrap; }
+.report-print-button:hover { border-color:#0284c7; color:#0284c7; }
+@media (max-width: 1050px) { .report-filters-form { grid-template-columns:repeat(3, minmax(150px, 1fr)); } }
+@media (max-width: 800px) { .report-panel-heading { flex-direction:column; } .report-filters-form { grid-template-columns:repeat(2, minmax(140px, 1fr)); } .report-two-column { grid-template-columns:1fr; gap:0; } }
+@media (max-width: 520px) { .report-filters-form { grid-template-columns:1fr; } .report-filter-actions { justify-content:flex-start; } }
+@media print {
+    .admin-sidebar, .report-filter-panel, .report-heading-actions, .dashboard-header p { display:none !important; }
+    .admin-layout { display:block; background:#fff; }
+    .admin-content { padding:0; }
+    .dashboard-header h1 { margin-bottom:18px; }
+    .dashboard-panel, .stat-card { box-shadow:none; break-inside:avoid; }
+}
+
+/* ---------- Final Reports UI refinement ---------- */
+.report-filter-panel { padding:28px 30px; }
+.report-panel-heading { align-items:center; margin-bottom:26px; }
+.report-panel-heading h2 { margin:0 0 7px; }
+.report-panel-heading p { line-height:1.5; }
+.report-filters-form { grid-template-columns:minmax(240px, 1.35fr) minmax(190px, 1fr) minmax(190px, 1fr) auto; gap:20px; }
+.report-filters-form label { gap:8px; font-size:13.5px; }
+.report-filters-form input, .report-filters-form select { min-height:44px; padding:10px 12px; }
+.report-filter-actions { gap:14px; min-height:44px; padding-top:22px; }
+.report-apply-button, .report-reset-button { min-height:44px; }
+.report-apply-button { padding:10px 18px; }
+.report-reset-button { padding:10px 2px; }
+.report-export-menu { position:relative; flex-shrink:0; }
+.report-export-menu summary { display:inline-flex; align-items:center; gap:8px; min-height:44px; box-sizing:border-box; padding:10px 17px; border:1px solid #0284c7; border-radius:8px; background:#0284c7; color:#fff; font-size:14px; font-weight:700; cursor:pointer; list-style:none; }
+.report-export-menu summary::-webkit-details-marker { display:none; }
+.report-export-menu summary:hover { background:#0369a1; border-color:#0369a1; }
+.report-export-options { position:absolute; right:0; top:calc(100% + 7px); z-index:10; min-width:160px; padding:6px; border:1px solid #dbe3eb; border-radius:8px; background:#fff; box-shadow:0 8px 20px rgba(15,23,42,.14); }
+.report-export-options a { display:block; padding:9px 11px; border-radius:6px; color:#334155; font-size:14px; font-weight:600; text-decoration:none; white-space:nowrap; }
+.report-export-options a:hover { background:#f0f9ff; color:#0369a1; }
+.report-status { display:flex; flex-direction:column; align-items:flex-start; gap:7px; line-height:1.45; }
+.report-status div { display:block; }
+.report-status strong { color:#334155; margin-right:4px; }
+.stat-grid { align-items:stretch; }
+.stat-card { min-height:124px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; }
+@media (max-width:1050px) { .report-filters-form { grid-template-columns:repeat(2, minmax(190px, 1fr)); } .report-filter-actions { padding-top:0; } }
+@media (max-width:800px) { .report-filter-panel { padding:22px; } .report-panel-heading { align-items:flex-start; } .report-filters-form { grid-template-columns:1fr; gap:16px; } .report-filter-actions { padding-top:4px; } .report-export-menu { align-self:stretch; } .report-export-menu summary { width:max-content; } }
+@media print { .report-export-menu { display:none !important; } }
+CSS
+
+/* ---------- Course readiness chip + modal (admin & facilitator Courses) ---------- */
+.rd-chip { display: inline-block; margin-left: 8px; padding: 0; border: 0; background: transparent; color: #1264a3; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; vertical-align: middle; }
+.rd-chip:hover { color: #0369a1; }
+
+.rd-overlay { display: none; position: fixed; inset: 0; z-index: 1100; background: rgba(15, 23, 42, .55); backdrop-filter: blur(2px); align-items: center; justify-content: center; padding: 24px; }
+.rd-overlay.open { display: flex; }
+.rd-modal { background: #fff; border-radius: 10px; width: 100%; max-width: 560px; max-height: 86vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 18px 45px rgba(15, 23, 42, .22); border: 1px solid #dbeafe; }
+.rd-modal.is-ready { border-color: #bfdbfe; }
+.rd-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 18px 22px 12px; }
+.rd-head h3 { margin: 0; font-size: 18px; color: #0f172a; line-height: 1.3; }
+.rd-head p { margin: 3px 0 0; font-size: 13px; color: #64748b; }
+.rd-close { flex-shrink: 0; }
+.rd-head .rd-close { width: 32px; height: 32px; border: 0; border-radius: 6px; background: #f1f5f9; color: #475569; font-size: 20px; line-height: 1; cursor: pointer; }
+.rd-head .rd-close:hover { background: #e2e8f0; color: #0f172a; }
+.rd-body { overflow-y: auto; padding: 4px 22px 14px; }
+.rd-progress { display: flex; align-items: center; gap: 12px; color: #0f172a; }
+.rd-bar { flex: 1; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+.rd-bar span { display: block; height: 100%; background: #0284c7; border-radius: inherit; }
+.rd-modal.is-ready .rd-bar span { background: #0284c7; }
+.rd-state { margin: 10px 0 6px; font-size: 13px; font-weight: 600; color: #1264a3; }
+.rd-state-ok { color: #1264a3; font-size: 14px; margin: 14px 0 8px; }
+.rd-list { list-style: none; margin: 0; padding: 0; }
+.rd-item { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; border-top: 1px solid #eef2f7; }
+.rd-item strong { font-size: 14px; color: #0f172a; }
+.rd-item p { margin: 3px 0 0; color: #64748b; font-size: 13px; line-height: 1.45; }
+.rd-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 14px 22px; background: #f8fafc; border-top: 1px solid #e2e8f0; }
+.rd-note { color: #64748b; font-size: 12.5px; flex: 1 1 200px; }
+.rd-foot-actions { display: flex; align-items: center; gap: 10px; }
+.rd-btn-ghost { border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #334155; font-weight: 600; font-size: 13px; padding: 8px 12px; cursor: pointer; }
+.rd-btn-ghost:hover { background: #f1f5f9; }
+.btn-fix-all, .btn-fix { display: inline-block; border: 0; border-radius: 6px; background: #0284c7; color: #fff; font-weight: 600; text-decoration: none; cursor: pointer; padding: 8px 12px; font-size: 13px; white-space: nowrap; }
+.btn-fix-all:hover, .btn-fix:hover { background: #0369a1; color: #fff; }
+.btn-publish-ok { background: #1264a3; }
+.btn-publish-ok:hover { background: #0369a1; }
+@media (max-width: 560px) {
+    .rd-overlay { padding: 12px; align-items: flex-end; }
+    .rd-item { align-items: flex-start; flex-direction: column; }
+    .rd-foot-actions { width: 100%; }
+    .rd-foot-actions > * { flex: 1; text-align: center; }
+}
+
+/* "+ New Account" button (Roles & Access filter bar) */
+.btn-new-account {
+    display: inline-block;
+    margin-left: auto;
+    padding: 11px 22px;
+    background-color: #0284c7;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: normal;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.btn-new-account:hover {
+    background-color: #0369a1;
+    color: #fff;
+}
